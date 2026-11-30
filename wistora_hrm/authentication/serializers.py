@@ -231,10 +231,22 @@ class UserManagementSerializer(serializers.ModelSerializer):
 
         password = validated_data.pop("password", None)
         role = validated_data.pop("role")
+        first_name = validated_data.pop("first_name", None)
+        last_name = validated_data.pop("last_name", None)
+        email = validated_data.pop("email", None)
 
         if not password:
             raise serializers.ValidationError({
                 "password": "Password is required when creating a user."
+            })
+        if not first_name or not last_name:
+            raise serializers.ValidationError({
+                "first_name": "First name is required.",
+                "last_name": "Last name is required."
+            })
+        if not email:
+            raise serializers.ValidationError({
+                "email": "Email is required."
             })
 
         user = User.objects.create_user(
