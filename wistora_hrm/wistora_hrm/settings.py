@@ -39,15 +39,26 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'employee',
-    'admin_dashboard',
+    
     'rest_framework',
     'rest_framework_simplejwt',
     'rest_framework_simplejwt.token_blacklist',
+<<<<<<< HEAD
     'corsheaders',
+=======
+    
+    'corsheaders',
+
+    'authentication',
+    'admin_dashboard',
+    'hr_dashboard',
+    'technical_lead_dashboard',
+>>>>>>> 8bde06ed7e04c86ef8cc01940d4254a383fecb3c
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -56,7 +67,6 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
-
 ROOT_URLCONF = 'wistora_hrm.urls'
 
 TEMPLATES = [
@@ -74,7 +84,11 @@ TEMPLATES = [
     },
 ]
 
+
+
 WSGI_APPLICATION = 'wistora_hrm.wsgi.application'
+
+ASGI_APPLICATION = 'wistora_hrm.asgi.application'
 
 
 # Database
@@ -123,6 +137,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 # Email
@@ -154,7 +169,7 @@ REST_FRAMEWORK = {
 
 SIMPLE_JWT = {
 
-    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=15),
+    'ACCESS_TOKEN_LIFETIME': timedelta(days=1),
 
     'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
 
@@ -168,7 +183,14 @@ SIMPLE_JWT = {
 
 }
 
+<<<<<<< HEAD
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+=======
+# Development only. Replace with your actual frontend origin later.
+CORS_ALLOWED_ORIGINS = [
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+>>>>>>> 8bde06ed7e04c86ef8cc01940d4254a383fecb3c
 ]
