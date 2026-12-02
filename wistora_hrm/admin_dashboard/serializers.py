@@ -17,6 +17,7 @@ from .models import (
     SystemSetting,
     AuditLog,
     Notification,
+    StudentAttendance,
 )
 
 
@@ -357,3 +358,99 @@ class NotificationSerializer(serializers.ModelSerializer):
         model = Notification
         fields = '__all__'
         read_only_fields = tuple(field.name for field in Notification._meta.fields)
+
+
+
+class StudentAttendanceSerializer(serializers.ModelSerializer):
+    student_name = serializers.CharField(
+        source="student.name",
+        read_only=True
+    )
+
+    class_name = serializers.CharField(
+        source="school_class.name",
+        read_only=True
+    )
+
+    class Meta:
+        model = StudentAttendance
+
+        fields = [
+            "id",
+            "student",
+            "student_name",
+            "school_class",
+            "class_name",
+            "date",
+            "status",
+            "remarks",
+            "recorded_by",
+            "created_at",
+            "updated_at",
+        ]
+
+        read_only_fields = [
+            "id",
+            "recorded_by",
+            "created_at",
+            "updated_at",
+        ]
+
+    def validate(self, attrs):
+
+        student = attrs.get(
+            "student",
+            getattr(self.instance, "student", None)
+        )
+
+        school_class = attrs.get(
+            "school_class",
+            getattr(self.instance, "school_class", None)
+        )
+
+        # 1. Check active student enrollment
+        if student and school_class:
+            enrollment_exists = StudentEnrollment.objects.filter(
+                student=student,
+                school_class=school_class,
+                status="active"
+            ).exists()
+
+            if not enrollment_exists:
+                raise serializers.ValidationError({
+                    "student": (
+                        "This student does not have an active enrollment "
+                        "in the selected class."
+                    )
+                })
+
+        # 2. Get attendance date
+        attendance_date = attrs.get(
+            "date",
+            getattr(self.instance, "date", None)
+        )
+
+        # 3. Check duplicate attendance
+        if student and school_class and attendance_date:
+
+            duplicate = StudentAttendance.objects.filter(
+                student=student,
+                school_class=school_class,
+                date=attendance_date
+            )
+
+            # Exclude the current record during editing
+            if self.instance:
+                duplicate = duplicate.exclude(
+                    pk=self.instance.pk
+                )
+
+            if duplicate.exists():
+                raise serializers.ValidationError({
+                    "date": (
+                        "Attendance has already been marked for this "
+                        "student in this class on this date."
+                    )
+                })
+
+        return attrs
