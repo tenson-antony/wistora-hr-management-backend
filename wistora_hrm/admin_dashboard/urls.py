@@ -18,6 +18,7 @@ from .views import (
     SystemSettingViewSet,
     AuditLogViewSet,
     NotificationViewSet,
+    StudentAttendanceViewSet,
 )
 
 
@@ -107,6 +108,11 @@ router.register(
     basename='notifications'
 )
 
+router.register(
+    r"student-attendance",
+    StudentAttendanceViewSet,
+    basename="student-attendance"
+)
 
 urlpatterns = [
     path(
