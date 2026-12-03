@@ -39,21 +39,15 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'employee',
+    'admin_dashboard',
+    'authentication',
+    'hr_dashboard',
+    'technical_lead_dashboard',
     
     'rest_framework',
     'rest_framework_simplejwt',
     'rest_framework_simplejwt.token_blacklist',
-<<<<<<< HEAD
     'corsheaders',
-=======
-    
-    'corsheaders',
-
-    'authentication',
-    'admin_dashboard',
-    'hr_dashboard',
-    'technical_lead_dashboard',
->>>>>>> 8bde06ed7e04c86ef8cc01940d4254a383fecb3c
 ]
 
 MIDDLEWARE = [
@@ -183,14 +177,8 @@ SIMPLE_JWT = {
 
 }
 
-<<<<<<< HEAD
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-=======
-# Development only. Replace with your actual frontend origin later.
-CORS_ALLOWED_ORIGINS = [
-    'http://localhost:3000',
-    'http://127.0.0.1:3000',
->>>>>>> 8bde06ed7e04c86ef8cc01940d4254a383fecb3c
 ]
+CORS_ALLOW_CREDENTIALS = True
