@@ -22,6 +22,7 @@ from .models import (
     SystemSetting,
     AuditLog,
     Notification,
+    StudentAttendance,
 )
 
 from .serializers import (
@@ -39,6 +40,7 @@ from .serializers import (
     SystemSettingSerializer,
     AuditLogSerializer,
     NotificationSerializer,
+    StudentAttendanceSerializer,
 )
 
 from .permissions import IsAdminRole
@@ -385,3 +387,21 @@ class NotificationViewSet(viewsets.ReadOnlyModelViewSet):
             },
             status=status.HTTP_200_OK
         )
+
+class StudentAttendanceViewSet(viewsets.ModelViewSet):
+
+    queryset = StudentAttendance.objects.select_related(
+        "student",
+        "school_class",
+        "recorded_by"
+    ).all()
+
+    serializer_class = StudentAttendanceSerializer
+
+    permission_classes = [
+        IsAuthenticated,
+        IsAdminRole
+    ]
+
+    def perform_create(self, serializer):
+        serializer.save(recorded_by=self.request.user)
