@@ -1,4 +1,3 @@
-
 from django.utils import timezone
 
 from rest_framework import viewsets, status
@@ -43,7 +42,7 @@ from .serializers import (
     StudentAttendanceSerializer,
 )
 
-from .permissions import IsAdminRole
+from .permissions import IsAdminRole, IsAdminOrHRRole
 
 
 # =====================================================
@@ -52,7 +51,7 @@ from .permissions import IsAdminRole
 
 class DashboardOverviewAPIView(APIView):
 
-    permission_classes = [IsAuthenticated, IsAdminRole]
+    permission_classes = [IsAuthenticated, IsAdminOrHRRole]
 
     def get(self, request):
 
@@ -119,7 +118,7 @@ class DepartmentViewSet(viewsets.ModelViewSet):
     ).all()
 
     serializer_class = DepartmentSerializer
-    permission_classes = [IsAuthenticated, IsAdminRole]
+    permission_classes = [IsAuthenticated, IsAdminOrHRRole]
 
 
 # =====================================================
@@ -131,7 +130,7 @@ class DesignationViewSet(viewsets.ModelViewSet):
     queryset = Designation.objects.all()
 
     serializer_class = DesignationSerializer
-    permission_classes = [IsAuthenticated, IsAdminRole]
+    permission_classes = [IsAuthenticated, IsAdminOrHRRole]
 
 
 # =====================================================
@@ -148,7 +147,7 @@ class EmployeeViewSet(viewsets.ModelViewSet):
     ).all()
 
     serializer_class = EmployeeSerializer
-    permission_classes = [IsAuthenticated, IsAdminRole]
+    permission_classes = [IsAuthenticated, IsAdminOrHRRole]
 
 
 # =====================================================
@@ -172,7 +171,7 @@ class SubjectViewSet(viewsets.ModelViewSet):
     queryset = Subject.objects.all()
 
     serializer_class = SubjectSerializer
-    permission_classes = [IsAuthenticated, IsAdminRole]
+    permission_classes = [IsAuthenticated, IsAdminOrHRRole]
 
 
 # =====================================================
@@ -186,7 +185,7 @@ class SchoolClassViewSet(viewsets.ModelViewSet):
     ).prefetch_related('subjects').all()
 
     serializer_class = SchoolClassSerializer
-    permission_classes = [IsAuthenticated, IsAdminRole]
+    permission_classes = [IsAuthenticated, IsAdminOrHRRole]
 
 
 # =====================================================
@@ -202,7 +201,7 @@ class ClassSubjectAssignmentViewSet(viewsets.ModelViewSet):
     ).all()
 
     serializer_class = ClassSubjectAssignmentSerializer
-    permission_classes = [IsAuthenticated, IsAdminRole]
+    permission_classes = [IsAuthenticated, IsAdminOrHRRole]
 
 
 # =====================================================
@@ -214,7 +213,7 @@ class StudentViewSet(viewsets.ModelViewSet):
     queryset = Student.objects.all()
 
     serializer_class = StudentSerializer
-    permission_classes = [IsAuthenticated, IsAdminRole]
+    permission_classes = [IsAuthenticated, IsAdminOrHRRole]
 
 
 # =====================================================
@@ -230,7 +229,7 @@ class StudentEnrollmentViewSet(viewsets.ModelViewSet):
     ).all()
 
     serializer_class = StudentEnrollmentSerializer
-    permission_classes = [IsAuthenticated, IsAdminRole]
+    permission_classes = [IsAuthenticated, IsAdminOrHRRole]
 
 
 # =====================================================
@@ -245,7 +244,7 @@ class LeaveRequestViewSet(viewsets.ModelViewSet):
     ).all()
 
     serializer_class = LeaveRequestSerializer
-    permission_classes = [IsAuthenticated, IsAdminRole]
+    permission_classes = [IsAuthenticated, IsAdminOrHRRole]
 
     def get_reviewer(self):
         try:
@@ -329,7 +328,7 @@ class AttendanceRecordViewSet(viewsets.ModelViewSet):
     ).all()
 
     serializer_class = AttendanceRecordSerializer
-    permission_classes = [IsAuthenticated, IsAdminRole]
+    permission_classes = [IsAuthenticated, IsAdminOrHRRole]
 
 
 # =====================================================
