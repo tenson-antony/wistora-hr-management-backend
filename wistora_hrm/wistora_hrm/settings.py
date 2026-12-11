@@ -178,7 +178,14 @@ SIMPLE_JWT = {
 }
 
 CORS_ALLOWED_ORIGINS = [
+<<<<<<< HEAD
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
+=======
+    'http://localhost:5173',
+    'http://127.0.0.1:8002',
+]
+
+>>>>>>> origin/main
 CORS_ALLOW_CREDENTIALS = True
